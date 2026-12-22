@@ -568,10 +568,10 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;background:var(--ink-
         <div class="fld fld-full"><label for="f-msg">Mensaje</label><textarea id="f-msg" rows="4"></textarea></div>
       </div>
       <label class="chk"><input type="checkbox" id="f-ok" required> He leído la información sobre protección de datos.</label>
-      <button class="btn btn-pri" type="submit">Preparar mensaje <span class="arr" aria-hidden="true">→</span></button>
+      <button class="btn btn-pri" type="submit">Enviar consulta <span class="arr" aria-hidden="true">→</span></button>
       <p class="fmsg" id="fmsg" role="status"></p>
       <div class="fout" id="fout" hidden><pre id="foutTxt"></pre><button type="button" class="copy mono" id="foutCopy">Copiar mensaje</button></div>
-      <p class="note">Este formulario todavía no envía nada: prepara el texto para que lo mande a recepcion@alfmallorca.com. Al publicar la web se conecta a un servicio de envío.</p>
+      <p class="note">Al pulsar se abre su programa de correo con el mensaje ya escrito para recepcion@alfmallorca.com. Solo tiene que enviarlo. Si lo prefiere, llámenos al <a href="tel:+34971759453">971 75 94 53</a>.</p>
       <p class="rgpd"><b>Protección de datos.</b> Responsable: ALF Administración de Fincas (NIF B27621564). Finalidad: responder a su consulta y, en su caso, preparar una propuesta. Legitimación: su consentimiento y medidas precontractuales. No se ceden datos a terceros salvo obligación legal. Derechos en recepcion@alfmallorca.com.</p>
     </form>
   </div>
@@ -681,7 +681,8 @@ form.addEventListener('submit',function(e){
   var v=function(id){return $(id).value.trim()||'—'};
   var txt='Motivo: '+$('input[name=motivo]:checked').value+'\nNombre: '+v('#f-nom')+'\nTeléfono: '+v('#f-tel')+'\nCorreo: '+v('#f-mail')+'\nFinca: '+v('#f-dir')+'\n\n'+($('#f-msg').value.trim()||'');
   $('#foutTxt').textContent=txt;$('#fout').hidden=false;msg.classList.add('ok');
-  msg.textContent='Mensaje preparado. Cópielo y envíelo a recepcion@alfmallorca.com, o llámenos al 971 75 94 53.';
+  msg.textContent='Se ha abierto su correo con el mensaje escrito: revíselo y pulse enviar. Si no se abre, copie el texto y mándelo a recepcion@alfmallorca.com, o llámenos al 971 75 94 53.';
+  location.href='mailto:recepcion@alfmallorca.com?subject='+encodeURIComponent($('input[name=motivo]:checked').value+' · '+$('#f-nom').value.trim())+'&body='+encodeURIComponent(txt.replace(/\n/g,'\r\n'));
   $('#foutCopy').onclick=function(){copyText(txt,this)};
 });
 })();
